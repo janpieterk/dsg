@@ -36,13 +36,13 @@ The PHP CLI and web interfaces both use the classes [Chord.class.php](web/includ
 
 The PHP CLI program should work wherever you put the dsg directory:
 ```shell
-$ cd ./cli/php
-$ php dsg_cli.php
+cd ./cli/php
+php dsg_cli.php
 ```
 The web interface should work if you upload the contents of the web directory to your PHP-enabled web server. Some editing of [web/dsg_config.inc.php](./web/dsg_config.inc.php) may be needed. 
 
 ## MIDI support
-MIDI support is provided by third-party libraries. See  [web/includes/extlib/README.md](./web/includes/extlib/README.md) and [web/js/README.md](./web/js/README.md). MIDI does not seem to function in Safari. 
+MIDI support is provided by third-party libraries. See  [web/includes/extlib/README.md](./web/includes/extlib/README.md) and [web/js/README.md](./web/js/README.md). MIDI does not work in Safari. 
 
 ## Automated tests
 
@@ -55,26 +55,26 @@ Install expect-lite, see [here](https://expect-lite.sourceforge.net/expect-lite_
 
 Make sure that the environment variable `EL_REMOTE_HOST` is set to `none`:
 
-```shekk
-$ export EL_REMOTE_HOST=none
+```shell
+export EL_REMOTE_HOST=none
 ```
 #### php-cli
 
 ```shell
-$ cd cli
-$ expect-lite -c php.elt
+cd cli
+expect-lite -c php.elt
 ```
 
 #### Pascal
 Download the [Free Pascal compiler](https://www.freepascal.org/) and compile [cli/pascal/fpc/dsgrading.p](./cli/pascal/fpc/dsgrading.p) to an executable called `dsg`. On Mac OS X 12.6.2 on an Intel Mac mini I used the following command:
 ```shell
-$ fpc dsgrading.p -odsg
+fpc dsgrading.p -odsg
 ```
 Make sure that the resulting binary `dsg` is in your `PATH`. Then:
 
 ```shell
-$ cd cli
-$ expect-lite -c pascal.elt
+cd cli
+expect-lite -c pascal.elt
 ```
 
 Lots of terminal output, it should conclude with
@@ -87,26 +87,26 @@ Unit tests (written for [PHPUnit](https://phpunit.de/)) for the PHP DSG class ar
 [web/test](./web/test).
 
 ```shell
-$ cd web/test
-$ composer install
-$ vendor/bin/phpunit DSGTest.php
+cd web/test
+composer install
+vendor/bin/phpunit DSGTest.php
 ```
 Expected output:
 ```shell
-PHPUnit 9.5.0 by Sebastian Bergmann and contributors.
+PHPUnit 12.5.50 by Sebastian Bergmann and contributors.
 
 .......................................                           39 / 39 (100%)
 
-Time: 00:04.222, Memory: 4.00 MB
+Time: 00:00.071, Memory: 16.00 MB
 
 OK (39 tests, 39 assertions)
 ```
 
-The PHP code runs correctly under PHP 7.4. Not tested under PHP 8.
+The PHP code runs correctly under PHP 8.5.
 
 
 Released under the terms of version 2 of the GNU General Public License.
 
-copyright (c) 1993 - 2022 Jos Kunst, the Jos Kunst heirs.
+copyright (c) 1993 - 2026 Jos Kunst, the Jos Kunst heirs.
 
 Contact: [Jan Pieter Kunst](https://github.com/janpieterk)

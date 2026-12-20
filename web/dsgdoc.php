@@ -32,6 +32,7 @@ if (isset($_GET['getstringcompact'])) {
 </head>
 <body id="dsgdocs">
 <p id="toplink"><a href="<?php echo $backlink; ?>">Back to Dissonance Grading Program</a></p>
+<main>
 <h1>Dissonance Grading Documentation</h1>
 <p id="dsgauthor">by Jos Kunst (1993)</p>
 <h2>Rationale</h2>
@@ -50,6 +51,7 @@ dsg:       0 --&gt;3 --&gt;8 --&gt;21 --&gt;55 --&gt;
 <p>When you choose this option, you accept primes as intervals &ndash; two pitches, in working towards consonance, may get fused into one. (The only way of achieving the converse, i.e. of splitting a single tone in two, is to do it by hand.) Next, you actually enforce change: if the chord was already maximally consonant, and you try to make it more consonant still, you end up with a slightly less consonant chord instead. Lastly, Parallel Subset Motion, or PSM for short, brings home a freedom that every composer working with this program will have to face: it does find effective and elegant ways of changing a chord's dissonance, but it does not tell you much about the precise spatial relations of the resulting two consecutive chords. It may propose you a subset motion of three pitches out of five: obviously, you may do better by moving the other two, or by moving the whole chord in steps of different lengths for its two subchords. (Note that this goes not only for PSM: the results of the Target option leave you with exactly the same kind of freedom; as we all know, letting an (almost) whole chord move in order to relieve the dissonance of even a single motionless note is not unheard of in good music.)</p>
 <h2>The Hindemith Root</h2>
 <p>As an extra bonus, the user gets the chord's root thrown in, as it is computed by applying a slightly generalized version of the Hindemith Unterweisung im Tonsatz method. Because of the generalizations results will not always coincide with Hindemith's own. Thus, the program will not balk at chords with less than three pitches; it will also assign their roots to chords considered to be undecidable, such as the augmented triad, the chord built up out of two perfect fourths, and the diminished seventh chord, and it will do that by applying the same methods as everywhere else. Most importantly, we are in disagreement with the master because we think that his method, dependent as it is on the analysis of isolated chords, provides no solid basis at all for musical composition. (Composers are, as always, on their own.) However, its results are never simply foolish, which is why we have included it. An example. The user should suspend any notions about chords being incomplete &ndash; for the program, all chords are complete, and the chord c4-b4-d5 is assigned b4 as its root, because the third is the best interval contained in it. One might therefore say that, if the chord is incomplete after all, the program would have preferred to add f#4 and a4 to it rather than e4 and g4. Hindemith-style serious results are to be expected only for complete chords.</p>
+</main>
 <p id="bottomlink"><a href="<?php echo $backlink; ?>">Back to Dissonance Grading Program</a></p>
 </body>
 </html>

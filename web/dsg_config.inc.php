@@ -11,6 +11,9 @@
  * @package DSG
  */
 
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 /**
  * Directory from which DSG is running, from the point of view of the webserver. Absolute links are generated from this setting. Edit as needed.
  */
@@ -18,17 +21,15 @@ define('DSG_ROOTDIR', '/' . basename(dirname(__FILE__)) . '/');
 /**
  * Include path, change to wherever you want to keep the classes and functions
  */
-define('DSG_INCLUDE_PATH', realpath('./includes'));
-ini_set('include_path', ini_get('include_path') . PATH_SEPARATOR . DSG_INCLUDE_PATH);
+define('DSG_INCLUDE_PATH', realpath(DIRNAME(__FILE__) . '/includes'));
 /**
  * Include path for third-party libraries, change to wherever you want to keep those
  */
-const DSG_EXTERNAL_LIBS_INCLUDE_PATH = DSG_INCLUDE_PATH . DIRECTORY_SEPARATOR . 'extlib';
-ini_set('include_path', ini_get('include_path') . PATH_SEPARATOR . DSG_EXTERNAL_LIBS_INCLUDE_PATH);
+const DSG_EXTERNAL_LIBS_INCLUDE_PATH = DSG_INCLUDE_PATH . '/extlib';
 /**
  * Directory to save MIDI files, must be writable by webserver and within the document root
  */
-define('DSG_TMPDIR', dirname(__FILE__) . DIRECTORY_SEPARATOR . 'tmp');
+define('DSG_TMPDIR', dirname(__FILE__) . '/tmp');
 /**
  * Directory for MIDI files from the point of view of the webserver
  */
@@ -49,13 +50,13 @@ const DSG_CSS = 'dsg.css';
 /**
  * Model part of the MVC setup for the Dissonance Grading package
  */
-require('DSG.class.php');
+require(DSG_INCLUDE_PATH . '/DSG.class.php');
 /**
  * Controller part of the MVC setup for the Dissonance Grading package
  */
-require('dsgController.class.php');
+require(DSG_INCLUDE_PATH . '/dsgController.class.php');
 /**
  * View part of the MVC setup for the Dissonance Grading package
  */
-require('dsgView.class.php');
+require(DSG_INCLUDE_PATH . '/dsgView.class.php');
 

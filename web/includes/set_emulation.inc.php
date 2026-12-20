@@ -22,12 +22,12 @@
  */
 function array_subset(array $array1, array $array2): bool
 {
-
-	$intersection = array_values(array_intersect($array1, $array2));
-	if ($intersection == $array1)
-		return TRUE;
-	else
-		return FALSE;
+    $intersection = array_values(array_intersect($array1, $array2));
+    if ($intersection == $array1) {
+        return true;
+    } else {
+        return false;
+    }
 }
 
 /**
@@ -35,45 +35,43 @@ function array_subset(array $array1, array $array2): bool
  *
  * Based on a user contribution from doug at NOSPAM dot thrutch dot co dot uk 06-Jan-2006 01:22
  * on http://www.php.net/array_diff
- * @param mixed $element single element or array (subset), to be removed
+ * @param string|array $element single element or array (subset), to be removed
  * @param array $array set from which the first parameter is to be removed
  * @return array set minus the first parameter
  */
-function array_removefromset($element, array $array): array
+function array_removefromset(string|array $element, array $array): array
 {
+    if (is_array($element)) {
+        $array = array_values(array_diff($array, $element));
+    } else {
+        $array = array_values(array_diff($array, array($element)));
+    }
+    // sets are officially unordered, but notes must be ordered
+    // from low to high for the program to work correctly
+    sort($array);
 
-	if (is_array($element)) {
-		$array = array_values(array_diff($array, $element));	
-	} else {
-		$array = array_values(array_diff($array, array($element)));
-	}
-	// sets are officially unordered, but notes must be ordered
-	// from low to high for the program to work correctly
-	sort($array);
-	
-	return $array;
+    return $array;
 }
 
 /**
  * Add a single element, or a set, to a set
  *
- * @param mixed $element single element or array (set), to be added
+ * @param string|array $element single element or array (set), to be added
  * @param array $array set to which the first parameter is to be added
  * @return array set plus the first parameter
  */
-function array_addtoset($element, array $array): array
+function array_addtoset(string|array $element, array $array): array
 {
-	
-	if(is_array($element)) {
-		$array = array_merge($array, $element);
-	} else {
-		$array[] = $element;
-	}
-	$array = array_values(array_unique($array));
-	// sets are officially unordered, but notes must be ordered
-	// from low to high for the program to work correctly
-	sort($array);
-	
-	return $array;
+    if (is_array($element)) {
+        $array = array_merge($array, $element);
+    } else {
+        $array[] = $element;
+    }
+    $array = array_values(array_unique($array));
+    // sets are officially unordered, but notes must be ordered
+    // from low to high for the program to work correctly
+    sort($array);
+
+    return $array;
 }
 

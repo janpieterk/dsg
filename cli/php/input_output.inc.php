@@ -21,7 +21,7 @@
  * @param bool|resource $fh (if program output is to be saved to file) or bool FALSE if not
  * @global $last_fed_in_chord string used to save original chord provided by the user
  */
-function work(bool $newchord, $fh)
+function work(bool $newchord, mixed $fh): void
 {
 
     global $last_fed_in_chord;
@@ -93,7 +93,7 @@ function choosestartingposition(): string
  * @param bool|resource $fh (if program output is to be saved to file) or bool FALSE if not
  * @return Chord changed chord
  */
-function changebyhand(Chord $chord, $fh): Chord
+function changebyhand(Chord $chord, mixed $fh): Chord
 {
 
     while (1) {
@@ -163,8 +163,6 @@ function decidewhethertoprint()
  */
 function makechoice(array $validchoice, string $promptstring): string
 {
-
-    $ch = '';
     while (1) {
         echo $promptstring . "\n";
         echo '--> ';

@@ -37,7 +37,7 @@ class DSG
    *
    * @param Chord $chord
    */
-  public function setChord(Chord $chord)
+  public function setChord(Chord $chord): void
   {
     $this->_chord = $chord;
   }
@@ -47,7 +47,7 @@ class DSG
      *
      * @param Chord $chord
      */
-  public function setLastFedInChord(Chord $chord)
+  public function setLastFedInChord(Chord $chord): void
   {
     $this->_lastfedinchord = $chord;
   }
@@ -78,7 +78,7 @@ class DSG
    *
    * @param int $targetdsg the desired target DSG
    */
-  public function changeCurrentChordByTargetDSG(int $targetdsg)
+  public function changeCurrentChordByTargetDSG(int $targetdsg): void
   {
     while (1) {
       $sofardsg = $this->_chord->getDissonance();
@@ -97,7 +97,7 @@ class DSG
    *
    * @param string $type the desired direction of the change: increasing or diminishing dissonance
    */
-  public function changeCurrentChordByPSM(string $type)
+  public function changeCurrentChordByPSM(string $type): void
   {
     if ($type == 'inc') {
       $this->_chord = $this->_psmdissrec();
@@ -210,7 +210,6 @@ class DSG
     $chords = $chord->moveToneFourPossibleWays($pmax);
     // Chords know how to sort themselves by their DSG
     usort($chords, array('Chord', 'sortByDSG'));
-    /** @var $chord Chord */
     foreach($chords as $chord) {
       $retval[] = $chord;
     }

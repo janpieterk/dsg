@@ -10,10 +10,10 @@
 /**
  * Contains the main loop of the DSG program
  *
- * Dissonance Grading program by Jos Kunst (1936-1996), intended 
- * as a tool for musical composition and used as such by himself. 
- * 
- * Original version written in Pascal (1993). Ported to PHP 
+ * Dissonance Grading program by Jos Kunst (1936-1996), intended
+ * as a tool for musical composition and used as such by himself.
+ *
+ * Original version written in Pascal (1993). Ported to PHP
  * (Command Line Interface version) by Jan Pieter Kunst (2006).
  *
  * Usage: <kbd>$ php [-f] dsg_cli.php</kbd>
@@ -24,7 +24,7 @@
  *
  *   <code>repeat ... until condition</code>
  *
- * is represented by 
+ * is represented by
  *
  *    <code>while(1) { ... if (condition) break;}</code>
  *
@@ -62,27 +62,27 @@ require('input_output.inc.php');
 $last_fed_in_chord = '';
 
 introduction();
-$newchord = TRUE;
+$newchord = true;
 $fh = decidewhethertoprint();
-while(1) {
-	work($newchord, $fh);
-	echo 'Do you want to leave the program? (Y/N)' . "\n";
-  echo '--> ';
-	$input = trim(fgets(STDIN));
-	if ($input == 'n' || $input == 'N') {
-		echo 'Go back to the CHORD you fed in the last time? (Y/N)' . "\n";
+while (1) {
+    work($newchord, $fh);
+    echo 'Do you want to leave the program? (Y/N)' . "\n";
     echo '--> ';
-		$input = trim(fgets(STDIN));
-		if ($input != 'n' && $input != 'N') {
-			$newchord = FALSE;
-		} else {
-			$newchord = TRUE;
-		}
-	} else {
-		if ($fh !== FALSE) {
-			fclose($fh);
-		}
-		break;
-	}
+    $input = trim(fgets(STDIN));
+    if ($input == 'n' || $input == 'N') {
+        echo 'Go back to the CHORD you fed in the last time? (Y/N)' . "\n";
+        echo '--> ';
+        $input = trim(fgets(STDIN));
+        if ($input != 'n' && $input != 'N') {
+            $newchord = false;
+        } else {
+            $newchord = true;
+        }
+    } else {
+        if ($fh !== false) {
+            fclose($fh);
+        }
+        break;
+    }
 }
 

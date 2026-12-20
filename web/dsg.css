@@ -48,6 +48,11 @@ table#chordworker caption {
 	margin-bottom: 15px;
 }
 
+table#chordworker th {
+	font-weight: normal;
+	text-align: left;
+}
+
 h1#dsgtitle {
 	font-size: 120%;
 	margin-top: 20px;
@@ -69,7 +74,7 @@ span#originalauthor {
 	font-weight: bold;
 }
 
-p#dsgexample, td#midicheckbox {
+p#dsgexample, #midicheckbox {
 	font-size: small;
 }
 
@@ -78,7 +83,7 @@ span.chordexample {
 }
 
 p#warning, .alert {
-	color: red;
+	color: darkred;
 }
 
 p#dsgauthor {
